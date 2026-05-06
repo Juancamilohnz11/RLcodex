@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analisis Titanic | Proyecto de Datos</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18212f;
+      --muted: #5d6978;
+      --line: #d9e0e8;
+      --panel: #ffffff;
+      --soft: #f5f7fa;
+      --accent: #2f6f73;
+      --accent-2: #b35c2e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--soft);
+      line-height: 1.6;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 64vh;
+      display: grid;
+      align-items: center;
+      padding: 72px 0 48px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0;
+      margin: 0 0 12px;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 880px;
+      font-size: clamp(2.3rem, 7vw, 5.6rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    a.button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    a.button.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    main {
+      padding: 48px 0 72px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--accent-2);
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    section {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      letter-spacing: 0;
+    }
+
+    p {
+      max-width: 780px;
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    code {
+      background: #e9edf2;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--ink);
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: #fff;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        min-height: auto;
+        padding: 52px 0 36px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 460px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions a {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Proyecto de analitica de datos</p>
+        <h1>Analisis de supervivencia en Titanic</h1>
+        <p class="lead">Un flujo reproducible en Python para entender el conjunto `tested.csv`, documentar sus variables, explorar patrones y entrenar modelos de clasificacion.</p>
+        <div class="actions">
+          <a class="button" href="RL_Housing.ipynb">Abrir cuaderno</a>
+          <a class="button secondary" href="tested.csv">Ver CSV</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid" aria-label="Metricas principales">
+      <div class="metric">
+        <strong>418</strong>
+        <span>pasajeros analizados</span>
+      </div>
+      <div class="metric">
+        <strong>12</strong>
+        <span>variables disponibles</span>
+      </div>
+      <div class="metric">
+        <strong>2</strong>
+        <span>modelos comparados</span>
+      </div>
+      <div class="metric">
+        <strong>1</strong>
+        <span>pipeline reproducible</span>
+      </div>
+    </div>
+
+    <section>
+      <h2>Que contiene</h2>
+      <p>El cuaderno documenta el conjunto de datos, crea una tabla de variables, revisa calidad de datos, genera visualizaciones exploratorias y entrena modelos de clasificacion para predecir `Survived`.</p>
+    </section>
+
+    <section>
+      <h2>Flujo de trabajo</h2>
+      <ul>
+        <li>Carga del CSV y validacion de estructura.</li>
+        <li>Diccionario de datos y revision de valores faltantes.</li>
+        <li>Analisis exploratorio por sexo, clase, edad, tarifa y puerto de embarque.</li>
+        <li>Preparacion con imputacion, escalado y codificacion categorica.</li>
+        <li>Comparacion entre Regresion Logistica y Random Forest.</li>
+        <li>Interpretacion de resultados y conclusiones metodologicas.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Nota metodologica</h2>
+      <p>En este CSV la variable objetivo coincide perfectamente con `Sex`, por lo que los resultados del modelo pueden ser demasiado altos. El notebook deja documentada esta advertencia para interpretar el desempeno con criterio profesional.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Listo para publicarse en GitHub Pages desde la raiz del repositorio.</div>
+  </footer>
+</body>
+</html>
